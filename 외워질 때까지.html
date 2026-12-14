@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>외워질 때까지</title>
+<meta name="claude:search" content="외워질 때까지는 직접 등록한 문장과 개념을 타자로 입력하며 외우는 암기 학습 웹 앱입니다. 통암기, 초성 암기, 빈칸 암기와 퀴즈, 오답 노트, 학습 기록을 제공하고, 사진으로 자료를 등록하고 파스텔 색을 고를 수 있으며 정답마다 응원 효과가 나옵니다. 암기 카드, 타자 연습 앱과 비슷합니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pb:#FFF1E8;--ph:#FFD2B8;--pp:#C2552F;--tx:#3D2B26;--mu:#7a6862;--ok:#1F7A45;--okb:#D7F3E1;--bad:#B3261E;--badb:#FDE0DC;--bg:var(--pb);--card:#fff;--pr:var(--pp);--pt:#fff;--hl:var(--ph);--hlt:#3D2B26;--ln:color-mix(in srgb,var(--ph) 75%,#fff);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tx:#FBEFE8;--mu:#CDB9B0;--bg:color-mix(in srgb,var(--pp) 14%,#1E1815);--card:color-mix(in srgb,var(--pp) 18%,#2B2320);--pr:var(--ph);--pt:#2B2320;--hl:color-mix(in srgb,var(--ph) 55%,#2B2320);--hlt:#FBEFE8;--ln:color-mix(in srgb,var(--pp) 35%,#2B2320);--ok:#8FE0B0;--okb:#1F4A33;--bad:#FF9A90;--badb:#5A2622;color-scheme:dark}}
+:root[data-theme="dark"]{--tx:#FBEFE8;--mu:#CDB9B0;--bg:color-mix(in srgb,var(--pp) 14%,#1E1815);--card:color-mix(in srgb,var(--pp) 18%,#2B2320);--pr:var(--ph);--pt:#2B2320;--hl:color-mix(in srgb,var(--ph) 55%,#2B2320);--hlt:#FBEFE8;--ln:color-mix(in srgb,var(--pp) 35%,#2B2320);--ok:#8FE0B0;--okb:#1F4A33;--bad:#FF9A90;--badb:#5A2622;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 92% -8%,color-mix(in srgb,var(--hl) 70%,transparent),transparent 42%),radial-gradient(circle at -5% 105%,color-mix(in srgb,var(--hl) 50%,transparent),transparent 40%),var(--bg);color:var(--tx);font:16px/1.7 'Gowun Dodum','Malgun Gothic',sans-serif}
+h1,h2,h3{font-family:Jua,'Gowun Dodum',sans-serif;font-weight:400;margin:0 0 6px}
+h2{font-size:25px}h3{font-size:20px}
+header,nav,main{max-width:820px;margin:auto;padding-left:16px;padding-right:16px}
+header{padding-top:18px}.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:34px;color:var(--pr);margin:0}.sub{margin:0;color:var(--mu)}
+.pal{display:flex;gap:7px}.pal button{width:28px;height:28px;border-radius:50%;border:3px solid;cursor:pointer;padding:0}.pal .on{outline:3px solid var(--pr);outline-offset:2px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-top:12px;padding-bottom:6px}
+nav button{background:var(--card);border:2px solid var(--ln);border-radius:999px;padding:2px 16px;cursor:pointer;white-space:nowrap}
+nav .on{background:var(--pr);color:var(--pt);border-color:var(--pr)}
+main{padding-top:10px;padding-bottom:50px}
+.card{background:var(--card);border:2px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px color-mix(in srgb,var(--pp) 10%,transparent)}
+.card .card{box-shadow:none;background:var(--bg)}
+button,select,input,textarea{font:inherit;color:inherit}
+.b{background:var(--pr);color:var(--pt);border:2px solid var(--pr);border-radius:999px;padding:6px 18px;cursor:pointer}
+.b.g{background:transparent;color:var(--pr)}.b.sm{padding:0 12px;font-size:14px}
+input,select,textarea{background:var(--card);border:2px solid var(--ln);border-radius:12px;padding:6px 10px;max-width:100%}
+textarea{width:100%;font-size:18px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.row input:not([type=checkbox]){flex:1;min-width:140px}
+fieldset{border:2px solid var(--ln);border-radius:14px;margin:8px 0}fieldset label{margin-right:14px}
+label{display:block}label input[type=range]{display:block;width:100%;accent-color:var(--pr)}
+.tag{background:var(--hl);color:var(--hlt);border-radius:999px;padding:0 12px;font-size:14px}
+.mu{color:var(--mu);margin:0}.big{font-family:Jua,sans-serif;font-size:26px;color:var(--pr)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stats div{flex:1;min-width:90px;background:var(--bg);border-radius:16px;padding:8px;text-align:center}.stats b{display:block;font:28px Jua,sans-serif;color:var(--pr)}
+.chip{display:inline-flex;border:2px solid var(--ln);border-radius:999px;overflow:hidden}.chip.on{border-color:var(--pr);background:var(--bg)}
+.chip button{background:none;border:0;padding:0 10px;cursor:pointer}
+.hint{font-size:20px;line-height:2;margin:8px 0}
+.bl{color:var(--pr);background:color-mix(in srgb,var(--hl) 75%,transparent);border-radius:6px;padding:0 3px}
+.diff{font-size:18px;margin:8px 0;word-break:break-all}
+.diff .ok{color:var(--ok)}.diff .bad{color:var(--bad);text-decoration:underline}.diff .dim{opacity:.45}
+.gd{color:var(--ok);font-weight:700;margin:4px 0}.nd{color:var(--bad);margin:4px 0}
+.bar{height:10px;background:var(--ln);border-radius:5px;margin:8px 0}.bar i{display:block;height:100%;background:var(--pr);border-radius:5px;transition:width .1s linear}
+.ch{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:8px 14px;margin:6px 0;cursor:pointer}
+.ch.ok{background:var(--okb);border-color:var(--ok)}.ch.no{background:var(--badb);border-color:var(--bad)}
+.ch.pk{background:var(--hl);color:var(--hlt);border-color:var(--pr)}.ch.sel{outline:2px solid var(--pr);outline-offset:2px}.ch:disabled{opacity:.75}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cheerline{text-align:center;color:var(--mu);margin:22px 0 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--pr);color:var(--pt);padding:8px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:7}
+#toast.on{opacity:1}
+#cheer{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-16px);background:var(--hl);color:var(--hlt);border:2px solid var(--pr);font:20px Jua,sans-serif;padding:6px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:6;max-width:92%;text-align:center}
+#cheer.on{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#fx span{position:absolute;left:50%;top:38%;font-size:26px;animation:pop 1s ease-out forwards}
+@keyframes pop{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(40deg) scale(1.1);opacity:0}}
+@media(prefers-reduced-motion:reduce){#fx{display:none}*{transition:none!important}}
+.logo{font-size:38px;text-shadow:3px 3px 0 var(--hl)}
+.b{box-shadow:0 4px 0 color-mix(in srgb,var(--pr) 55%,#000);font-weight:700;transition:transform .08s,box-shadow .08s}
+.b:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--pr) 55%,#000)}
+.b.g{box-shadow:0 4px 0 var(--ln)}
+.card{border-width:3px;border-color:color-mix(in srgb,var(--pr) 28%,var(--ln))}
+nav .on{box-shadow:0 3px 0 color-mix(in srgb,var(--pr) 55%,#000)}
+.hero{background:linear-gradient(135deg,var(--hl),color-mix(in srgb,var(--pr) 30%,var(--hl)));border-color:var(--pr)}
+.hero h2{font-size:30px}
+.tag{font-weight:700}.hot{background:var(--pr);color:var(--pt)}
+.ch:hover{border-color:var(--pr)}
+.cheerline{font:20px Jua,sans-serif;color:var(--pr)}
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--hl) 45%,var(--bg)),var(--bg) 280px) no-repeat,var(--bg);font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-size:15.5px;line-height:1.7;letter-spacing:-.01em}
+h1,h2,h3,.big,.stats b,.cheerline,#cheer{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-weight:700;letter-spacing:-.02em}
+h2{font-size:21px}h3{font-size:17px}.logo{font-size:26px;font-weight:800;text-shadow:none}.sub{font-size:14px}
+.big{font-size:22px}.stats b{font-size:26px;font-weight:700}
+.card{border:1px solid var(--ln);border-radius:16px;padding:20px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 24px -14px color-mix(in srgb,var(--pp) 30%,transparent)}
+.card .card{box-shadow:none;background:var(--bg);border-radius:12px}
+.b{box-shadow:none;border-radius:10px;font-weight:600;padding:8px 16px}
+.b:hover{filter:brightness(1.07)}.b:active{transform:none;box-shadow:none}
+.b.g{box-shadow:none;background:transparent;border-color:color-mix(in srgb,var(--pr) 40%,var(--ln));color:var(--pr)}.b.g:hover{background:var(--bg)}
+input,select,textarea{border:1px solid color-mix(in srgb,var(--pr) 25%,var(--ln));border-radius:10px}
+nav button{border:1px solid var(--ln);border-radius:10px;font-weight:500;padding:4px 14px}nav .on{box-shadow:none}
+.tag{border-radius:8px;font-size:13px;font-weight:600}
+.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--hl) 80%,var(--card)),var(--card));border-color:var(--ln)}.hero h2{font-size:24px}
+.stats div{border-radius:12px}.bar{height:6px}.ch{border-radius:12px;border:1px solid var(--ln)}
+.hint{font-size:19px;line-height:1.9}.pal button{width:22px;height:22px;border-width:2px}
+.cheerline{font-size:14px;font-weight:500;color:var(--mu)}
+#cheer{border:0;box-shadow:0 8px 24px -8px rgba(0,0,0,.25);font-size:16px;font-weight:600}
+.it{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--ln)}.itx{flex:1;min-width:0;overflow-wrap:anywhere}
+.tk{display:inline-block;margin:3px 2px;padding:3px 10px;font-size:17px;border:1px solid var(--ln);border-radius:10px;background:var(--card);cursor:pointer}.tk:hover{border-color:var(--pr)}.tk.ok{background:var(--okb);border-color:var(--ok)}.tk.no{background:var(--badb);border-color:var(--bad)}
+.sp{flex:1}
+.it .mk{margin-top:6px}
+.dlg{position:fixed;inset:0;background:rgba(30,20,16,.45);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}.dbox{background:var(--card);border-radius:16px;padding:22px;max-width:340px;width:100%;box-shadow:0 20px 50px -10px rgba(0,0,0,.4)}.dbox p{font-size:17px;font-weight:600;margin:0 0 12px}.dbox .row{justify-content:flex-end}
+summary{cursor:pointer;font-weight:600;margin:8px 0}details textarea{margin:6px 0}
+.ch.sel{border-color:var(--pr);box-shadow:0 0 0 2px var(--pr)}
+</style></head><body>
+<header><div class="hd"><div><h1 class="logo">🌼 외워질 때까지</h1><p class="sub">될 때까지, 끝까지! 직접 쳐서 내 것으로 🔥</p></div><div id="pal" class="pal" role="group" aria-label="앱 색 고르기"></div></div></header>
+<nav id="nav"></nav><main id="main"></main><div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dmsg"><div class="dbox"><p id="dmsg"></p><div class="row"><button class="b g" data-a="dno">취소</button><button class="b" id="dyes" data-a="dyes">확인</button></div></div></div><div id="toast" role="status"></div><div id="cheer" role="status"></div><div id="fx" aria-hidden="true"></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],
+esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+uid=()=>'i'+Math.random().toString(36).slice(2,9),
+rnd=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},
+norm=s=>s.replace(/\s+/g,' ').trim(),
+mk=(type,q,t)=>({id:uid(),type,q,t,ok:0,wr:0,cs:0,st:0});
+let S=null,V='home',SEL=null,EDIT=null,WF='a',P=null,Z=null;
+try{S=JSON.parse(localStorage.getItem('ow1'))}catch(e){}
+if(!S||!S.subs)S={subs:[{id:'s1',name:'예시 과목',topics:[{id:'t1',name:'예시 주제',items:[
+mk('s','','교육은 인간의 행동을 계획적으로 변화시키는 활동이다. 학교교육은 사회화와 선발의 기능을 수행한다. 교육과정은 학습자에게 제공되는 경험의 총체이다.'),
+mk('c','사회화','사회의 가치와 규범을 내면화하는 과정'),
+mk('c','선발','능력에 따라 사회적 지위를 배분하는 기능'),
+mk('c','잠재적 교육과정','의도하지 않았으나 학교생활을 통해 학습되는 경험')]}]}],log:[],tid:'t1',scope:'t1'};
+if(!Array.isArray(S.log))S.log=[];
+S.subs.forEach(b=>b.topics.forEach(t=>t.items.forEach(i=>{if(!i.wrongBy)i.wrongBy=i.wr?{legacy:i.wr}:{}})));
+const save=()=>{try{localStorage.setItem('ow1',JSON.stringify(S))}catch(e){}},
+toast=t=>{const e=$('#toast');e.textContent=t;e.className='on';clearTimeout(toast.h);toast.h=setTimeout(()=>e.className='',2200)},
+topics=()=>S.subs.flatMap(s=>s.topics.map(t=>({...t,sub:s.name}))),
+findT=id=>topics().find(t=>t.id==id),
+itemById=id=>topics().flatMap(t=>t.items).find(i=>i.id==id),
+tidOf=it=>topics().find(t=>t.items.includes(it))?.id,
+itemsOf=sc=>SEL?SEL.map(itemById).filter(Boolean):sc=='all'?topics().flatMap(t=>t.items):(findT(sc)?.items||[]),
+sure=()=>true,
+sents=t=>{const r=[];let pre='';const src=String(t||'').replace(/([.!?。])\s*(?=\d+\.)/g,'$1\n').replace(/\s+(?=\d+\.)/g,'\n');src.split(/(?<=[.!?。])\s+/).map(s=>s.trim()).filter(Boolean).forEach(s=>{if(/^(\d+(\.\d+)*|[가-힣a-zA-Z])[.)]$/.test(s))pre+=s+' ';else{r.push(pre+s);pre=''}});if(pre.trim())r.push(pre.trim());return r},
+words=t=>t.split(/\s+/).map(w=>w.replace(/[.,!?。]+$/,'')).filter(w=>w.replace(/[^가-힣A-Za-z0-9]/g,'').length>=2),
+fix=()=>{if(!findT(S.tid))S.tid=topics()[0]?.id||'';if(S.scope!='all'&&!findT(S.scope))S.scope=S.tid||'all'};
+function mark(it,ok,kind='q'){if(ok){it.ok=(it.ok||0)+1;it.cs=(it.cs||0)+1;it.st=it.cs>=2?2:Math.max(it.st||0,1)}else{it.wr=(it.wr||0)+1;it.wrongBy=it.wrongBy||{};it.wrongBy[kind]=(it.wrongBy[kind]||0)+1;it.cs=0;it.st=1}save()}
+function logRes(k,res,sc){const g={};res.forEach(r=>{const t=findT(r.tid),sub=S.subs.find(b=>b.topics.some(x=>x.id==r.tid));g[r.tid]=g[r.tid]||{tid:r.tid,tname:t?.name||r.tname||'삭제된 주제',subname:t?.sub||r.subname||'삭제된 과목',k,ok:0,n:0,sc,d:Date.now()};g[r.tid].n++;g[r.tid].ok+=r.ok?1:0});Object.values(g).forEach(x=>S.log.push(x));S.log=S.log.slice(-500);save()}
+const scopeSel=()=>`<select id="sc" aria-label="학습할 자료">${topics().map(t=>`<option value="${t.id}" ${S.scope==t.id?'selected':''}>${esc(t.sub)} / ${esc(t.name)}</option>`).join('')}<option value="all" ${S.scope=='all'?'selected':''}>전체 자료</option></select>`;
+const VW={},A={};
+const PAL=[['복숭아','#FFF7F2','#FFDFCC','#D9552B'],['레몬','#FFFCEB','#FFF0A8','#A56F00'],['민트','#F1FBF6','#C6F0DB','#1C8A5E'],['하늘','#F0F7FF','#C9E2FF','#2F78D1'],['라벤더','#F6F3FF','#DDD3FF','#7152D6'],['분홍','#FFF3F7','#FFD3E2','#D4437A']];
+function applyPal(){const i=S.pal??0,p=PAL[i]||PAL[0],r=document.documentElement.style;r.setProperty('--pb',p[1]);r.setProperty('--ph',p[2]);r.setProperty('--pp',p[3]);
+$('#pal').innerHTML=PAL.map((q,k)=>`<button data-a="pal" data-i="${k}" class="${k==i?'on':''}" style="background:${q[2]};border-color:${q[3]}" aria-label="${q[0]} 색" title="${q[0]}"></button>`).join('')}
+A.pal=el=>{const i=Number(el.dataset.i);if(!Number.isInteger(i)||i<0||i>=PAL.length)return;S.pal=i;save();applyPal();};
+const CH1=['잘하고 있어요! 👏','한 걸음씩, 꾸준히가 최고예요 🌱','어제보다 더 단단해졌어요 ✨','이 속도면 금방 외워져요 🚀','집중하는 모습이 멋져요 🌟','조금만 더, 거의 다 왔어요 🍀','오늘의 노력이 합격으로 이어져요 💛','물 한 모금 마시고 이어가요 💧','당신의 기억력을 믿어요 🌼','틀려도 괜찮아요, 다시 하면 돼요 🌈'],
+CH2=['괜찮아요, 틀린 만큼 기억에 남아요 💪','다시 한 번이면 충분해요 🌱','오답 노트가 든든하게 기억해 줄게요 📒','천천히 해도 괜찮아요 ☕'],
+pickC=a=>a[Math.random()*a.length|0];
+function burst(msg){const c=$('#cheer');c.textContent=msg;c.className='on';clearTimeout(burst.h);burst.h=setTimeout(()=>c.className='',2400);const f=$('#fx');
+for(let i=0;i<14;i++){const e=document.createElement('span'),a=Math.random()*6.28,d=80+Math.random()*140;e.textContent=pickC(['✨','🌸','⭐','🎉','💛','🍀']);e.style.cssText=`--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-40}px`;f.appendChild(e);setTimeout(()=>e.remove(),1100)}}
+let BULK=0;
+A.bkCopy=()=>{const e=$('#bk');e.select();const ok=()=>toast('복사했어요.');try{navigator.clipboard.writeText(e.value).then(ok,()=>{document.execCommand('copy');ok()})}catch(x){document.execCommand('copy');ok()}};
+A.bkOpen=()=>{BULK=1;EDIT=null;render()};A.bkCancel=()=>{BULK=0;render()};
+A.bkSave=()=>{const t=findT(S.tid),CL=clean($('#bk').value),L=parseBk(CL.t);if(!L.length&&t.items.length)return toast('빈 내용으로는 저장할 수 없어요.');
+const key=i=>i.type+'|'+i.q+'|'+i.t,pool=[...t.items],out=L.map(l=>{const m=l.match(/^(.+?)\s=\s(.+)$/),type=m?'c':'s',q=m?m[1].trim():'',tx=m?m[2].trim():l,k=type+'|'+q+'|'+tx,j=pool.findIndex(i=>key(i)==k);return j>=0?pool.splice(j,1)[0]:mk(type,q,tx)});
+snap('한꺼번에 편집');t.items.splice(0,t.items.length,...out);BULK=0;save();render();toast(`${out.length}개로 저장했어요.${CL.n?` 타자로 칠 수 없는 글자 ${CL.n}개는 뺐어요.`:''}`)};
+const NAV=[['home','홈'],['lib','자료'],['pr','타자 연습'],['qz','퀴즈'],['wr','오답'],['st','기록']];
+function render(){fix();$('#nav').innerHTML=NAV.map(([k,n])=>`<button data-a="nav" data-v="${k}" class="${V==k?'on':''}">${n}</button>`).join('');$('#main').innerHTML=VW[V]()+`<p class="cheerline">${pickC(CH1)}</p>`;applyPal();$('#ans')?.focus()}
+/* 홈 */
+VW.home=()=>{const all=itemsOf('all'),last=S.log.at(-1),lt=last&&findT(last.tid),w=all.filter(i=>i.wr&&i.st!=2).length;
+return `<div class="card hero"><h2>오늘도 불태워 봐요! 🔥</h2><div class="stats"><div><b>${all.length}</b>등록한 자료</div><div><b>${all.filter(i=>i.st==2).length}</b>학습 완료</div><div><b>${w}</b>복습할 오답</div></div><div class="row"><button class="b" data-a="resume" ${lt?'':'hidden'}>이어서 공부: ${esc(lt?.name)}</button><button class="b g" data-a="nav" data-v="lib">자료 등록하기</button><button class="b g" data-a="nav" data-v="wr" ${w?'':'hidden'}>오답 복습</button></div></div>`};
+A.resume=()=>{S.scope=S.log.at(-1).tid;A.nav({dataset:{v:'pr'}})};
+A.nav=el=>{MG=0;BULK=0;clearInterval(Z?.tmr);SEL=null;P=null;Z=null;V=el.dataset.v;render()};
+/* 자료 */
+const toLines=t=>t.items.map(i=>i.type=='c'?`${i.q} = ${i.t}`:i.t.replace(/\s*\n\s*/g,' ')).join('\n\n');
+const listCard=t=>BULK?`<div class="card"><h3>한꺼번에 편집</h3><p class="mu">빈 줄로 자료를 나눠요. 빈 줄 없이 이어 쓴 문장은 한 자료로 합쳐져요. 제목이 있는 자료는 “제목 = 내용”을 한 줄에 쓰고, 지우면 삭제, 새로 쓰면 추가돼요.</p><textarea id="bk" rows="14">${esc(toLines(t))}</textarea><div class="row"><button class="b" data-a="bkSave">저장</button><button class="b g" data-a="bkCopy">내용 복사</button><button class="b g" data-a="bkCancel">취소</button></div></div>`:`<div class="card"><div class="row"><h3>자료 ${t.items.length}개</h3><button class="b g sm" data-a="bkOpen">한꺼번에 편집</button><button class="b g sm" data-a="mergeSel">체크한 자료 합치기</button><button class="b g sm" data-a="mergeAll">제목 없는 자료 모두 합치기</button><button class="b g sm" data-a="delSel">체크한 자료 지우기</button></div>${t.items.length?'<label class="row"><input type="checkbox" id="allmk" data-a="selAll" data-t=".mk"> 전체 선택</label>':''}${t.items.map(i=>`<div class="it"><input type="checkbox" class="mk" value="${i.id}" aria-label="합칠 자료 선택"><div class="itx">${i.q?`<b>${esc(i.q)}</b> `:''}${esc(i.t)}</div><button class="b g sm" data-a="editI" data-i="${i.id}">수정</button><button class="b g sm" data-a="delI" data-i="${i.id}">삭제</button></div>`).join('')||'<p class="mu">아직 자료가 없어요. 위에서 추가하거나 한꺼번에 편집에 붙여 넣어 보세요.</p>'}</div>`;
+const editor=t=>{const e=EDIT&&t.items.find(i=>i.id==EDIT);
+return `<div class="card"><h3>${esc(t.name)}</h3><input id="fq" placeholder="제목·용어 (선택)" value="${esc(e?.q||'')}"><textarea id="ft" rows="4" placeholder="외울 내용 (여러 문장도 한 자료로 쓸 수 있어요)">${esc(e?.t||'')}</textarea><p class="mu">키보드로 입력할 수 없는 글자(로마 숫자, ①, 특수 기호 등)는 저장할 때 자동으로 빠져요.</p><div class="row"><button class="b" data-a="saveI">${e?'수정 저장':'자료 추가'}</button><button class="b g" data-a="cancelI" ${e?'':'hidden'}>취소</button></div></div>`+
+listCard(t)};
+let MG=0;
+VW.lib=()=>{const t=findT(S.tid),open=MG||!t;
+return `<div class="card"><div class="row"><h3>과목·주제</h3><button class="b g sm" data-a="mg">${open?'닫기':'＋ 추가·삭제'}</button></div>`+S.subs.map(s=>`<div class="row"><b>${esc(s.name)}</b>${s.topics.map(x=>`<span class="chip ${x.id==S.tid?'on':''}"><button data-a="selT" data-t="${x.id}">${esc(x.name)} (${x.items.length})</button>${open?`<button data-a="delT" data-s="${s.id}" data-t="${x.id}" aria-label="주제 삭제">×</button>`:''}</span>`).join('')}${open?`<button class="b g sm" data-a="delS" data-s="${s.id}">과목 삭제</button>`:''}</div>${open?`<div class="row"><input id="nt${s.id}" placeholder="${esc(s.name)}에 새 주제 추가"><button class="b" data-a="addT" data-s="${s.id}">주제 추가</button></div>`:''}`).join('')+(open?`<div class="row"><input id="ns" placeholder="새 과목 이름"><button class="b" data-a="addS">과목 추가</button></div>`:'')+`</div>`+(t?undoBar()+editor(t):'')};
+const parseBk=v=>{const out=[];let buf=[];const fl=()=>{if(buf.length)out.push(buf.join(' '));buf=[]};
+v.split('\n').forEach(r=>{const x=r.trim();if(!x)return fl();if(/^.+?\s=\s.+$/.test(x)){fl();out.push(x)}else buf.push(x)});fl();return out};
+A.mergeSel=()=>{const t=findT(S.tid),ids=$$('.mk:checked').map(x=>x.value),l=t.items.filter(i=>ids.includes(i.id));
+if(l.length<2)return toast('합칠 자료를 두 개 이상 체크해 주세요.');
+const a=t.items,at=a.indexOf(l[0]);snap('합치기');l.forEach(i=>a.splice(a.indexOf(i),1));a.splice(at,0,mk(l[0].q?'c':'s',l[0].q,l.map((i,k)=>i.q&&k?i.q+': '+i.t:i.t).join(' ')));save();render();toast(`${l.length}개를 한 자료로 합쳤어요.`)};
+A.mergeAll=el=>{const t=findT(S.tid),a=t.items,l=a.filter(i=>i.type=='s');if(l.length<2)return toast('합칠 제목 없는 자료가 두 개 이상 필요해요.');if(!sure(el))return;
+const at=a.indexOf(l[0]);snap('합치기');l.forEach(i=>a.splice(a.indexOf(i),1));a.splice(at,0,mk('s','',l.map(i=>i.t).join(' ')));save();render();toast(`제목 없는 자료 ${l.length}개를 한 자료로 합쳤어요.`)};
+A.mg=()=>{MG=MG?0:1;render()};
+A.selAll=el=>{$$(el.dataset.t).forEach(x=>x.checked=el.checked)};
+const syncAll=()=>[['.mk','#allmk'],['.wk','#allwk']].forEach(([c,m])=>{const a=$$(c),M=$(m);if(M&&a.length)M.checked=a.every(x=>x.checked)});
+const isIt=v=>v&&typeof v=='object'&&v.id&&'wr' in v&&'cs' in v,
+rep=(k,v)=>isIt(v)?{$i:v.id}:v,
+rev=(k,v)=>v&&v.$i?itemById(v.$i)||null:v,
+SV=()=>Array.isArray(S.saved)?S.saved:(S.saved=[]),
+fmtD=d=>new Date(d).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),
+svAdd=(k,data,info)=>{SV().unshift({id:uid(),k,data,info,d:Date.now()});S.saved=SV();save()},
+topicName=it=>{const t=it&&findT(tidOf(it));return t?t.name:'자료'},
+svCard=k=>{const L=SV().filter(e=>e.k==k);return L.length?`<div class="card hero"><h3>저장한 ${k=='p'?'연습':'퀴즈'} ${L.length}개</h3>${L.map(e=>`<div class="row"><span style="flex:1;min-width:160px">${esc(e.info)}<br><small class="mu">${esc(fmtD(e.d))}</small></span><button class="b sm" data-a="svRes" data-i="${e.id}">이어서 하기</button><button class="b g sm" data-a="svDel" data-i="${e.id}">삭제</button></div>`).join('')}</div>`:''};
+A.stopP=()=>{clearTimeout(P.tm);P.i=P.q.length;render()};
+A.saveP=()=>{clearTimeout(P.tm);if(P.done)P.i++;svAdd('p',JSON.stringify(P,rep),`타자 연습(${{w:'통암기',c:'초성',b:'빈칸'}[P.m]}), ${topicName(P.q[0]?.it)}, ${P.i} / ${P.q.length}문제까지`);P=null;toast('저장했어요. 이전에 저장한 것도 그대로 남아 있어요.');render()};
+A.stopZ=()=>{clearInterval(Z.tmr);Z.i=Z.q.length;render()};
+A.saveZ=()=>{clearInterval(Z.tmr);if(Z.lock)Z.i++;const q0=Z.q[0],it=q0&&(q0.it||(q0.pr&&q0.pr[0]));svAdd('z',JSON.stringify(Z,rep),`퀴즈, ${topicName(it)}, ${Z.i} / ${Z.q.length}문제까지`);Z=null;toast('저장했어요. 이전에 저장한 것도 그대로 남아 있어요.');render()};
+A.svRes=el=>{const e=SV().find(x=>x.id==el.dataset.i);if(!e)return;const k=e.k;
+if(k=='p'){P=JSON.parse(e.data,rev);P.q=P.q.filter((u,i)=>i<P.i||u.it);P.q.forEach(u=>{if(u.its)u.its=u.its.filter(Boolean)});P.logged=0}
+else{Z=JSON.parse(e.data,rev);Z.q=Z.q.filter(q=>q.k!=='x'&&q.it);Z.lock=0;Z.tmr=0}
+V=k=='p'?'pr':'qz';render();if(k=='z'&&Z.q[Z.i])qTick()};
+A.svDel=el=>{S.saved=SV().filter(x=>x.id!=el.dataset.i);save();render()};
+A.clrAll=el=>{if(!sure(el))return;const t=el.dataset.t;if(t=='all'){S.log=[];itemsOf('all').forEach(i=>Object.assign(i,{ok:0,wr:0,cs:0,st:0,wrongBy:{}}))}else{S.log=S.log.filter(x=>x.tid!=t);(findT(t)?.items||[]).forEach(i=>Object.assign(i,{ok:0,wr:0,cs:0,st:0,wrongBy:{}}))}save();render();toast('기록과 진행 상태를 모두 초기화했어요.')};
+A.addS=()=>{const n=$('#ns').value.trim();if(!n)return;S.subs.push({id:uid(),name:n,topics:[]});save();render()};
+A.addT=el=>{const s=S.subs.find(x=>x.id==el.dataset.s),n=$('#nt'+s.id).value.trim();if(!n)return;const t={id:uid(),name:n,items:[]};s.topics.push(t);S.tid=S.scope=t.id;EDIT=null;MG=0;save();render()};
+A.selT=el=>{MG=0;S.tid=S.scope=el.dataset.t;EDIT=null;BULK=0;save();render()};
+A.delS=el=>{if(!sure(el))return;S.subs=S.subs.filter(s=>s.id!=el.dataset.s);save();render()};
+A.delT=el=>{if(!sure(el))return;const s=S.subs.find(x=>x.id==el.dataset.s);s.topics=s.topics.filter(t=>t.id!=el.dataset.t);save();render()};
+A.saveI=()=>{const t=findT(S.tid),cq=clean($('#fq').value),cx=clean($('#ft').value),q=cq.t,x=cx.t,ty=q?'c':'s',rm=cq.n+cx.n;
+if(!x)return toast('내용을 입력해 주세요.');
+if(EDIT)Object.assign(t.items.find(i=>i.id==EDIT),{type:ty,q:ty=='c'?q:'',t:x});else t.items.push(mk(ty,ty=='c'?q:'',x));
+EDIT=null;save();render();toast(rm?`저장했어요. 타자로 칠 수 없는 글자 ${rm}개는 뺐어요.`:'저장했어요.')};
+A.editI=el=>{EDIT=el.dataset.i;render();$('#ft').focus()};A.cancelI=()=>{EDIT=null;render()};
+A.delI=el=>{if(!sure(el))return;const t=findT(S.tid);snap('삭제');t.items.splice(t.items.findIndex(i=>i.id==el.dataset.i),1);save();render()};
+/* 타자 연습 */
+const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+function hint(u){const t=u.t;if(P.m=='w')return{html:esc(t),ans:t};
+if(P.m=='c')return{html:[...t].map((c,i)=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172&&(i*37+11)%100<P.lv?`<b class="bl">${CH[k/588|0]}</b>`:esc(c)}).join(''),ans:t};
+const w=t.split(/\s+/),core=w.map(x=>x.replace(/[.,!?。]+$/,''));
+let ix=w.map((x,i)=>i).filter(i=>core[i].replace(/[^가-힣A-Za-z0-9]/g,'').length>=2&&(i*53+7)%100<P.lv);
+if(!ix.length)ix=[core.reduce((b,x,i)=>x.length>core[b].length?i:b,0)];
+return{html:w.map((x,i)=>ix.includes(i)?`<b class="bl">${'＿'.repeat(Math.min(core[i].length,6))}</b>${esc(x.slice(core[i].length))}`:esc(x)).join(' '),ans:ix.map(i=>core[i]).join(' ')}}
+const diffHtml=(a,e)=>{let h='';[...e].forEach((c,i)=>{const s=esc(c);h+=i>=a.length?`<span class="dim">${s}</span>`:a[i]==c?`<span class="ok">${s}</span>`:`<span class="bad">${s}</span>`});if(a.length>e.length)h+=`<span class="bad">${esc(a.slice(e.length))}</span>`;return h};
+const prSetup=()=>svCard('p')+`<div class="card"><h2>타자 연습</h2>${SEL?`<p>선택한 오답 ${SEL.length}개로 연습해요.</p>`:`<p>${scopeSel()}</p>`}<fieldset><legend>방식</legend><label><input type="radio" name="md" value="w" checked> 통암기</label><label><input type="radio" name="md" value="c"> 초성 암기</label><label><input type="radio" name="md" value="b"> 빈칸 암기</label></fieldset><fieldset><legend>단위</legend><label><input type="radio" name="un" value="1" checked> 한 문장씩</label><label><input type="radio" name="un" value="2"> 두 문장씩</label><label><input type="radio" name="un" value="3"> 세 문장씩</label><label><input type="radio" name="un" value="a"> 자료 하나씩 (문단 전체)</label><label><input type="radio" name="un" value="all"> 주제 전체를 이어서</label></fieldset><p class="mu">통암기는 다 치면 저절로 넘어가요. 초성·빈칸 암기는 Enter나 제출을 눌러야 채점돼요. 틀린 건 오답 노트에 담겨요.</p><fieldset><legend>순서</legend><label><input type="radio" name="od" value="o" checked> 순서대로</label><label><input type="radio" name="od" value="r"> 랜덤</label></fieldset><label>가릴 비율 <b id="lvv">60</b>% (초성·빈칸 암기)<input type="range" id="lv" min="10" max="100" step="10" value="60"></label><p><button class="b" data-a="prgo">시작하기</button></p></div>`;
+function prView(){const u=P.q[P.i];if(!u)return prEnd();P.cur=hint(u);P.done=0;P.try=0;
+return `<div class="card"><div class="row"><span class="tag">${P.i+1} / ${P.q.length}</span><span class="tag">${{w:'통암기',c:'초성 암기',b:'빈칸 암기'}[P.m]}</span><span class="tag hot" id="pc">🔥 ${P.combo}연속</span><span class="sp"></span><button class="b g sm" data-a="stopP">그만하기</button><button class="b g sm" data-a="saveP">저장하고 나가기</button></div><div class="bar"><i style="width:${P.i/P.q.length*100}%"></i></div>${u.q?`<h3>${esc(u.q)}</h3>`:''}<p class="hint">${P.cur.html}</p><textarea id="ans" rows="3" placeholder="${{w:'위 내용을 그대로 입력하세요. 다 치면 자동으로 넘어가요',c:'초성을 보고 문장 전체를 입력한 뒤 Enter나 제출을 누르세요',b:'빈칸에 들어갈 말을 순서대로, 띄어쓰기로 구분해 입력한 뒤 Enter나 제출을 누르세요'}[P.m]}"></textarea><div id="diff" class="diff" aria-live="polite"></div><div id="act" class="row"><button class="b" data-a="chk">제출</button><button class="b g sm" data-a="skip">모르겠어요 (건너뛰기)</button><span class="mu">Enter로도 제출돼요</span></div></div>`}
+function prEnd(){if(!P.logged){P.logged=1;logRes('p',P.res,0)}const n=P.res.length;
+return `<div class="card"><h2>수고했어요!</h2><p class="big">${P.ok} / ${n} 정답 (${n?Math.round(P.ok/n*100):0}%)</p><div class="row"><button class="b" data-a="redo" ${P.ok<n?'':'hidden'}>틀린 것만 다시</button><button class="b g" data-a="nav" data-v="pr">처음으로</button></div></div>`}
+VW.pr=()=>P?prView():prSetup();
+A.prgo=()=>{const it=itemsOf(S.scope);if(!it.length)return toast('연습할 자료가 없어요. 먼저 자료를 등록해 주세요.');
+const g=n=>$(`input[name=${n}]:checked`).value,un=g('un');
+const n=+un||0,cut=(a,k)=>{const r=[];for(let i=0;i<a.length;i+=k)r.push(a.slice(i,i+k).join(' '));return r};
+P={m:g('md'),lv:+$('#lv').value,i:0,ok:0,combo:0,res:[],q:un=='all'?[{it:it[0],its:it,t:it.map(x=>x.q?x.q+': '+x.t:x.t).join(' '),q:''}]:it.flatMap(x=>n?cut(sents(x.t),n).map(t=>({it:x,t,q:x.q})):[{it:x,t:x.t,q:x.q}])};if(g('od')=='r')P.q=rnd(P.q);SEL=null;render()};
+function chk(skip){const u=P.q[P.i],e=norm(P.cur.ans),v=skip?'':norm($('#ans').value);if(P.done||(!v&&!skip))return;P.done=1;const ok=!skip&&v==e;
+if(!P.try){P.try=1;(u.its||[u.it]).forEach(x=>mark(x,ok,'p-'+P.m));P.res.push({tid:tidOf(u.it),ok});P.ok+=ok;P.combo=ok?P.combo+1:0;$('#pc').textContent='🔥 '+P.combo+'연속'}
+if(!ok&&P.m=='w'){A.next();return}
+if(ok)burst(P.combo&&P.combo%5==0?`🔥 ${P.combo}연속 정답!`:pickC(CH1));$('#ans').readOnly=true;clearTimeout(P.tm);const k=P.i;if(ok){P.tm=setTimeout(()=>{if(P&&P.i==k&&P.done)A.next()},700)}$('#diff').innerHTML=(skip?'':diffHtml(v,e))+(ok?'<p class="gd">정답이에요!</p>':`<p class="nd">정답: ${esc(e)}</p><p class="mu">${pickC(CH2)}</p>`);
+$('#act').innerHTML=ok?'<span class="mu">잠시 뒤 자동으로 넘어가요</span><button class="b g sm" data-a="next">바로 넘기기</button>':'<span class="mu">확인했으면 다음 문제를 눌러 주세요.</span><button class="b" data-a="next">다음 문제</button>'}
+A.chk=()=>chk(0);A.skip=()=>chk(1);
+A.retry=()=>{P.done=0;$('#ans').value='';$('#diff').innerHTML='';$('#act').innerHTML='<button class="b" data-a="chk">확인</button><button class="b g" data-a="skip">모르겠어요</button>';$('#ans').focus()};
+A.next=()=>{P.i++;render()};
+A.redo=()=>{P.q=P.q.filter((u,i)=>u.it&&P.res[i]&&!P.res[i].ok);P.i=0;P.ok=0;P.res=[];P.logged=0;render()};
+/* 퀴즈 */
+function gen(items,ty){const cs=items.filter(i=>i.q),ss=items,aw=[...new Set(items.flatMap(i=>words(i.t)))],L=[];
+cs.forEach(i=>{const o=rnd(cs.filter(x=>x.t!=i.t)).slice(0,3);if(o.length)L.push({k:'m',it:i,p:`“${i.q}”의 뜻은?`,ch:rnd([i.t,...o.map(x=>x.t)]),a:i.t});if(o.length)L.push({k:'m',it:i,p:`다음 설명에 알맞은 용어는? ${i.t}`,ch:rnd([i.q,...o.map(x=>x.q)]),a:i.q})});
+ss.forEach(i=>{const ps=sents(i.t),sn=rnd(ps)[0],w=words(sn);if(w.length){const tg=w.reduce((b,x)=>x.length>b.length?x:b,''),o=rnd(aw.filter(x=>x!=tg)).slice(0,3);if(o.length)L.push({k:'m',it:i,p:sn.replace(tg,'＿＿＿＿'),ch:rnd([tg,...o]),a:tg})}if(ps.length>=3)L.push({k:'o',it:i,ps:ps.slice(0,5)})});
+[...ss.flatMap(it=>sents(it.t).map(sn=>({it,sn})))].forEach(({it,sn})=>{const tk=sn.split(/\s+/),w=words(sn);if(tk.length<3||!w.length)return;const tg=rnd(w)[0],o=aw.filter(x=>x!=tg&&!sn.includes(x));if(!o.length)return;const a=tk.findIndex(x=>x.includes(tg));if(a<0)return;const bad=[...tk];bad[a]=bad[a].replace(tg,rnd(o)[0]);L.push({k:'f',it,tk:bad,a,orig:sn})});
+const g={};L.filter(q=>ty.includes(q.k)).forEach(q=>(g[q.k]=g[q.k]||[]).push(q));const G=Object.values(g).map(rnd),out=[];while(G.some(a=>a.length))G.forEach(a=>a.length&&out.push(a.shift()));return out}
+const qzSetup=()=>svCard('z')+`<div class="card"><h2>퀴즈</h2>${SEL?`<p>선택한 오답 ${SEL.length}개로 풀어요.</p>`:`<p>${scopeSel()}</p>`}<fieldset><legend>문제 유형</legend><label><input type="checkbox" name="qt" value="m" checked> 객관식 고르기</label><label><input type="checkbox" name="qt" value="f" checked> 틀린 부분 찾기</label><label><input type="checkbox" name="qt" value="o" checked> 순서 맞추기</label></fieldset><label>문제 수 <input id="qn" type="number" min="1" max="999" step="1" value="10" inputmode="numeric" placeholder="원하는 문제 수 입력"></label><label>문제당 시간 <b id="tmv">20</b>초<input type="range" id="tm" min="10" max="60" step="5" value="20"></label><p><button class="b" data-a="qgo">시작하기</button></p></div>`;
+function qBody(q){
+if(q.k=='m')return `<p class="hint">${esc(q.p)}</p>`+q.ch.map((c,i)=>`<button class="ch" data-a="pick" data-c="${i}">${esc(c)}</button>`).join('');
+if(q.k=='o')return `<p>문장을 순서대로 눌러 보세요.</p>${q.s.map((x,i)=>`<button class="ch pk" data-a="unp" data-c="${i}">${i+1}. ${esc(q.sh[x])}</button>`).join('')}<hr>${q.sh.map((x,i)=>q.s.includes(i)?'':`<button class="ch" data-a="pik" data-c="${i}">${esc(x)}</button>`).join('')}<button class="b" data-a="osub">제출</button>`;
+if(q.k=='f')return `<p>이 문장에서 <b>잘못된 부분</b>을 찾아 눌러 보세요.</p><p class="hint">${q.tk.map((x,i)=>`<button class="tk" data-a="fpick" data-c="${i}">${esc(x)}</button>`).join(' ')}</p>`;
+return '<p>문제를 불러올 수 없어요.</p>'}
+
+function qzView(){const q=Z.q[Z.i];if(!q)return qzEnd();Z.lock=0;Z.t0=Date.now();q.s=[];
+if(q.k=='o')q.sh=rnd(q.ps);
+return `<div class="card"><div class="row"><span class="tag">${Z.i+1} / ${Z.q.length}</span><span class="tag" id="zs">점수 ${Z.sc}</span><span class="tag" id="zt">연속 ${Z.st}</span><span class="sp"></span><button class="b g sm" data-a="stopZ">그만하기</button><button class="b g sm" data-a="saveZ">저장하고 나가기</button></div><div class="bar"><i id="tb" style="width:100%"></i></div><div id="qb">${qBody(q)}</div></div>`}
+function qzEnd(){clearInterval(Z.tmr);if(!Z.logged){Z.logged=1;logRes('q',Z.res,Z.sc)}
+return `<div class="card"><h2>퀴즈 끝!</h2><p class="big">${Z.sc}점 · ${Z.ok} / ${Z.cnt||0} 정답</p><p class="mu">틀린 문제는 오답 노트에 담겼어요.</p><div class="row"><button class="b" data-a="nav" data-v="qz">다시 하기</button><button class="b g" data-a="nav" data-v="wr">오답 보기</button></div></div>`}
+VW.qz=()=>Z?qzView():qzSetup();
+function qTick(){clearInterval(Z.tmr);Z.tmr=setInterval(()=>{const e=(Date.now()-Z.t0)/1000/Z.tm,b=$('#tb');if(b)b.style.width=Math.max(0,100-e*100)+'%';if(e>=1&&!Z.lock)timeout()},100)}
+A.qgo=()=>{const ty=$$('input[name=qt]:checked').map(x=>x.value);if(!ty.length)return toast('문제 유형을 하나 이상 골라 주세요.');const n=Number($('#qn').value);if(!Number.isInteger(n)||n<1)return toast('문제 수를 1개 이상의 숫자로 입력해 주세요.');const pool=gen(itemsOf(S.scope),ty);if(!pool.length)return toast('퀴즈를 만들 자료가 부족해요. 자료를 더 등록해 주세요.');if(n>pool.length)return toast(`선택한 자료로 만들 수 있는 최대 문제는 ${pool.length}개예요.`);const q=pool.slice(0,n);
+Z={q,i:0,sc:0,st:0,ok:0,tm:+$('#tm').value,res:[],lock:0};SEL=null;render();qTick()};
+A.qnext=()=>{Z.i++;render();if(Z.q[Z.i])qTick()};
+function fin(oks,msg=''){Z.lock=1;clearInterval(Z.tmr);const all=oks.every(x=>x[1]);
+oks.forEach(([it,o])=>{mark(it,o,'q');Z.res.push({tid:tidOf(it),ok:o})});
+Z.cnt=(Z.cnt||0)+1;if(all){Z.st++;Z.sc+=100+Math.min(Z.st-1,5)*20;Z.ok++;burst(Z.st%3==0?`${Z.st}연속 정답! 🔥`:pickC(CH1))}else Z.st=0;
+$('#qb').insertAdjacentHTML('beforeend',`${msg}<p class="${all?'gd':'nd'}">${all?'정답이에요!':'아쉬워요. 오답 노트에 담았어요. '+pickC(CH2)}</p><button class="b" data-a="qnext">${Z.i+1<Z.q.length?'다음 문제':'결과 보기'}</button>`);
+$('#zs').textContent='점수 '+Z.sc;$('#zt').textContent='연속 '+Z.st}
+function reveal(q,c){$$('#qb .ch').forEach((b,i)=>{b.disabled=true;if(q.ch[i]==q.a)b.classList.add('ok');else if(i==c)b.classList.add('no')})}
+A.pick=el=>{if(Z.lock)return;const q=Z.q[Z.i],c=+el.dataset.c;reveal(q,c);fin([[q.it,q.ch[c]==q.a]])};
+const ordAns=q=>`<p class="nd">정답 순서<br>${q.ps.map((x,i)=>`${i+1}. ${esc(x)}`).join('<br>')}</p>`;
+A.pik=el=>{if(Z.lock)return;const q=Z.q[Z.i];q.s.push(+el.dataset.c);$('#qb').innerHTML=qBody(q)};
+A.unp=el=>{if(Z.lock)return;const q=Z.q[Z.i];q.s.splice(+el.dataset.c,1);$('#qb').innerHTML=qBody(q)};
+A.osub=()=>{if(Z.lock)return;const q=Z.q[Z.i];if(q.s.length<q.ps.length)return toast('모든 문장을 골라 주세요.');const ok=q.s.every((x,k)=>q.sh[x]==q.ps[k]);fin([[q.it,ok]],ok?'':ordAns(q))};
+A.fpick=el=>{if(Z.lock)return;const q=Z.q[Z.i],c=+el.dataset.c,ok=c==q.a;$$('#qb .tk').forEach((b,i)=>{b.disabled=true;if(i==q.a)b.classList.add('ok');else if(i==c)b.classList.add('no')});fin([[q.it,ok]],ok?'':`<p class="nd">원래 문장: ${esc(q.orig)}</p>`)};
+
+function timeout(){const q=Z.q[Z.i];if(q.k=='m'){reveal(q,-1);fin([[q.it,false]],'<p class="nd">시간이 다 됐어요.</p>')}else if(q.k=='o')fin([[q.it,false]],'<p class="nd">시간이 다 됐어요.</p>'+ordAns(q));else if(q.k=='f'){$$('#qb .tk').forEach((b,i)=>{b.disabled=true;if(i==q.a)b.classList.add('ok')});fin([[q.it,false]],'<p class="nd">시간이 다 됐어요. 원래 문장: '+esc(q.orig)+'</p>')}else fin([[q.it,false]],'<p class="nd">시간이 다 됐어요.</p>')}
+/* 오답 */
+VW.wr=()=>{const kinds=[['a','전체'],['p-w','타자 연습 · 통암기'],['p-c','타자 연습 · 초성'],['p-b','타자 연습 · 빈칸'],['q','퀴즈']];
+const L=topics().flatMap(t=>t.items.filter(i=>{const n=i.wr||0,by=i.wrongBy||{};const count=WF=='a'?n:(by[WF]||0);return count>0}).map(i=>({i,t,count:WF=='a'?(i.wr||0):((i.wrongBy||{})[WF]||0)})));
+return `<div class="card"><h2>오답 노트</h2><label>학습 유형 <select id="wf" aria-label="오답 학습 유형">${kinds.map(([v,n])=>`<option value="${v}" ${WF==v?'selected':''}>${n}</option>`).join('')}</select></label><label class="row" ${L.length?'':'hidden'}><input type="checkbox" id="allwk" data-a="selAll" data-t=".wk" checked> 전체 선택</label><div class="row" ${L.length?'':'hidden'}><button class="b" data-a="wprac">체크한 것 타이핑</button><button class="b g" data-a="wquiz">체크한 것 퀴즈</button></div></div>`+
+(L.map(({i,t,count})=>`<div class="card"><label class="row"><input type="checkbox" class="wk" value="${i.id}" checked> <b>${esc(i.q||i.t.slice(0,40))}</b></label><p class="mu">${esc(t.sub)} / ${esc(t.name)} · ${WF=='a'?'전체 오답':kinds.find(x=>x[0]==WF)?.[1]||'오답'} ${count}회</p><p class="mu">유형별 오답: 통암기 ${(i.wrongBy||{})['p-w']||0}회 · 초성 ${(i.wrongBy||{})['p-c']||0}회 · 빈칸 ${(i.wrongBy||{})['p-b']||0}회 · 퀴즈 ${(i.wrongBy||{}).q||0}회</p><select data-st="${i.id}" aria-label="상태">${['미암기','반복 학습','학습 완료'].map((n,k)=>`<option value="${k}" ${i.st==k?'selected':''}>${n}</option>`).join('')}</select></div>`).join('')||'<div class="card"><p>선택한 유형의 오답이 아직 없어요.</p></div>')};
+const wgo=v=>{const ids=$$('.wk:checked').map(x=>x.value);if(!ids.length)return toast('복습할 항목을 체크해 주세요.');SEL=ids;P=Z=null;V=v;render()};
+A.wprac=()=>wgo('pr');A.wquiz=()=>wgo('qz');
+/* 기록 */
+VW.st=()=>{const active=topics(),all=itemsOf('all'),sum=(a,k)=>a.reduce((n,x)=>n+(x[k]||0),0),ids=[...new Set([...active.map(t=>t.id),...S.log.map(x=>x.tid)])];
+const groups=ids.map(id=>{const t=active.find(x=>x.id==id),l=S.log.filter(x=>x.tid==id),first=l[0]||{},p=l.filter(x=>x.k=='p'),q=l.filter(x=>x.k=='q'),items=t?.items||[],dn=items.filter(i=>i.st==2).length;return{id,tname:t?.name||first.tname||'삭제된 주제',sub:t?.sub||first.subname||'삭제된 과목',items,l,p,q,dn,pc:n=>n?Math.round(n*100)+'%':'-'}});
+return `<div class="card"><h2>학습 기록</h2><p>학습 기록과 현재 자료의 진행 상태를 한 번에 초기화할 수 있어요.</p><div class="row"><button class="b g sm" data-a="clrAll" data-t="all">기록 및 진행 초기화</button></div><p class="mu">초기화하면 타자 연습·퀴즈 기록과 점수, 등록된 자료의 오답 횟수 및 학습 상태가 모두 삭제돼요. 삭제한 자료의 기록도 함께 삭제돼요.</p></div>`+groups.map(t=>{
+const p=t.p,q=t.q;return `<div class="card"><h3>${esc(t.sub)} / ${esc(t.tname)} ${t.items.length?'':'<span class="mu">(삭제된 주제)</span>'}</h3><p>타자 연습 횟수: ${p.length}회<br>타자 연습 평균 정답률: ${t.pc(sum(p,'n')&&sum(p,'ok')/sum(p,'n'))}<br>퀴즈 횟수: ${q.length}회<br>퀴즈 최고점: ${Math.max(0,...q.map(x=>x.sc||0))}점<br>퀴즈 평균 정답률: ${t.pc(sum(q,'n')&&sum(q,'ok')/sum(q,'n'))}</p><div class="row">${t.items.length?`<button class="b" data-a="study" data-t="${t.id}" data-v="pr">이어서 연습</button><button class="b g" data-a="study" data-t="${t.id}" data-v="qz">퀴즈 풀기</button>`:''}<button class="b g sm" data-a="clrAll" data-t="${t.id}">기록 및 진행 초기화</button></div></div>`}).join('')||'<div class="card">아직 학습 기록이 없어요.</div>'};
+A.study=el=>{S.scope=el.dataset.t;save();A.nav(el)};
+/* 이벤트 */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&A[el.dataset.a])A[el.dataset.a](el)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='ans'&&P&&!P.done&&P.m=='w'){const v=norm(t.value),e=norm(P.cur.ans);$('#diff').innerHTML=diffHtml(v,e);if(v==e)chk(0)}
+if(t.id=='lv')$('#lvv').textContent=t.value;if(t.id=='tm')$('#tmv').textContent=t.value});
+document.addEventListener('change',e=>{const t=e.target;syncAll();
+if(t.id=='sc'){S.scope=t.value;save()}
+if(t.id=='ty')$('#fq').hidden=t.value!='c';
+if(t.id=='wf'){WF=t.value;render()}
+if(t.dataset.st){itemById(t.dataset.st).st=+t.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key!='Enter'||e.isComposing)return;const t=e.target,tg=t.tagName;
+if(t.id=='ans'){if(e.shiftKey)return;e.preventDefault();P.done?A.next():chk(!norm(t.value));return}
+if(!$('#dlg').hidden||tg=='BUTTON')return;
+if(t.id=='ns'){e.preventDefault();return A.addS()}
+if(t.id&&t.id.startsWith('nt')&&tg=='INPUT'){e.preventDefault();return A.addT({dataset:{s:t.id.slice(2)}})}
+if(t.id=='fq'){e.preventDefault();$('#ft').focus();return}
+if(P&&P.done&&tg!='TEXTAREA'&&tg!='INPUT'&&tg!='SELECT'){e.preventDefault();return A.next()}
+if(Z&&Z.lock&&tg!='INPUT'&&tg!='SELECT'){e.preventDefault();A.qnext()}});
+let DCB=null;
+function ask(msg,cb,yes='확인'){DCB=cb;$('#dmsg').textContent=msg;$('#dyes').textContent=yes;$('#dlg').hidden=false;$('#dyes').focus()}
+function dclose(ok){$('#dlg').hidden=true;const f=DCB;DCB=null;if(ok&&f)f()}
+A.dyes=()=>dclose(1);A.dno=()=>dclose(0);
+A.delSel=()=>{const t=findT(S.tid),ids=$$('.mk:checked').map(x=>x.value);if(!ids.length)return toast('지울 자료를 체크해 주세요.');
+ask(`정말 체크한 자료 ${ids.length}개를 삭제하시겠습니까?`,()=>{snap('삭제');const a=t.items;ids.forEach(id=>{const k=a.findIndex(i=>i.id==id);if(k>=0)a.splice(k,1)});save();render();toast('삭제했어요.')},'삭제')};
+const snap=l=>{const t=findT(S.tid);if(t){S.undo={tid:t.id,label:l,items:JSON.parse(JSON.stringify(t.items))};save()}};
+const undoBar=()=>S.undo&&S.undo.tid==S.tid?`<div class="card hero"><div class="row"><span>방금 한 “${esc(S.undo.label)}”을(를) 되돌릴 수 있어요.</span><button class="b sm" data-a="undo">되돌리기</button><button class="b g sm" data-a="undoX">닫기</button></div></div>`:'';
+A.undo=()=>{const u=S.undo,t=u&&findT(u.tid);if(!t)return;t.items.splice(0,t.items.length,...u.items);S.undo=null;save();render();toast('되돌렸어요.')};
+A.undoX=()=>{S.undo=null;save();render()};
+const copyTx=t=>{const ok=()=>toast('복사했어요.'),fb=()=>{const e=document.createElement('textarea');e.value=t;document.body.appendChild(e);e.select();try{document.execCommand('copy')}catch(x){}e.remove();ok()};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(x){fb()}};
+const SMAP={'“':'"','”':'"','‘':"'",'’':"'",'–':'-','—':'-','−':'-','…':'...','\u00a0':' ','\u3000':' ','\r':''};
+const DIS='[^\\x20-\\x7E\\n\\t가-힣ㄱ-ㅎㅏ-ㅣ]';
+const clean=t=>{let n=0;const cnt=m=>{n+=[...m].filter(c=>new RegExp(DIS,'u').test(c)).length};
+let r=String(t||'').normalize('NFC').replace(/[\uFF01-\uFF5E]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[“”‘’–—−…\u00a0\u3000\r]/g,c=>SMAP[c]);
+r=r.replace(new RegExp('[(\\[]\\s*'+DIS+'+\\s*[)\\]]','gu'),m=>(cnt(m),''));
+r=r.replace(new RegExp('(^|\\s)('+DIS+'+)[.)\\]:]?','gmu'),(m,a,b)=>(cnt(b),a));
+r=r.replace(new RegExp(DIS,'gu'),()=>(n++,''));
+return{t:r.replace(/[ \t]{2,}/g,' ').replace(/^[ \t]+/gm,'').replace(/^[.)\]:]+[ \t]+/gm,'').trim(),n}};
+const romanOff=t=>String(t||'').replace(/^[ \t]*[IVXl|]{1,4}[.)][ \t]+/gm,'');
+const CF={delS:['정말 과목을 삭제하시겠습니까? 안의 주제와 자료도 함께 지워져요.','삭제'],delT:['정말 주제를 삭제하시겠습니까? 안의 자료도 함께 지워져요.','삭제'],delI:['정말 삭제하시겠습니까?','삭제'],svDel:['정말 저장한 내용을 삭제하시겠습니까?','삭제'],
+clrAll:['기록과 진행 상태를 모두 초기화할까요? 타자 연습·퀴즈 기록, 점수, 오답 횟수와 학습 상태가 함께 삭제돼요.','초기화'],
+mergeAll:['정말 제목 없는 자료를 모두 한 자료로 합치시겠습니까?','합치기',()=>findT(S.tid).items.filter(i=>!i.q).length>=2||(toast('합칠 제목 없는 자료가 두 개 이상 필요해요.'),false)],
+mergeSel:['정말 체크한 자료를 한 자료로 합치시겠습니까?','합치기',()=>$$('.mk:checked').length>=2||(toast('합칠 자료를 두 개 이상 체크해 주세요.'),false)],
+saveI:['저장하시겠습니까?','저장',()=>!!$('#ft').value.trim()||(toast('내용을 입력해 주세요.'),false)],bkSave:['저장하시겠습니까?','저장'],
+
+saveP:['저장하고 나가시겠습니까?','저장'],saveZ:['저장하고 나가시겠습니까?','저장'],stopP:['그만하시겠습니까?','그만하기'],stopZ:['그만하시겠습니까?','그만하기'],undo:['방금 한 작업을 되돌리시겠습니까?','되돌리기']};
+Object.entries(CF).forEach(([k,[m,y,pre]])=>{const f=A[k];A[k]=el=>{if(pre&&!pre())return;ask(m,()=>f(el),y)}});
+document.addEventListener('click',e=>{if(e.target.id=='dlg')dclose(0)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#dlg').hidden)dclose(0)});
+{let n=0,ch=0;S.subs.forEach(b=>b.topics.forEach(t=>{t.items.forEach(i=>{const a=clean(i.q),c=clean(i.t);n+=a.n+c.n;if(a.t!=i.q||c.t!=i.t)ch=1;i.q=a.t;i.t=c.t;i.type=i.q?'c':'s'});t.items=t.items.filter(i=>i.t)}));if(ch)save();if(n)toast(`타자로 칠 수 없는 글자 ${n}개를 자료에서 뺐어요.`)}
+if(S.saved&&!Array.isArray(S.saved)){const o=S.saved,a=[];['p','z'].forEach(k=>{if(o[k])a.push({id:uid(),k,data:o[k],info:o[k+'i']||'저장한 내용',d:o[k+'d']||0})});S.saved=a;save()}
+render();
+</script></body></html>
